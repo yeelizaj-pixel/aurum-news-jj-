@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM NEWS — Global Editorial Desk | Jashiel Jiménez</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FEF08A'/%3E%3Cstop offset='50%25' stop-color='%23EAB308'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M32 14 L46 48 H40.5 L37.2 40 H26.8 L23.5 48 H18 L32 14 Z M28.7 35.3 H35.3 L32 26.8 Z' fill='url(%23g)'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-link" aria-label="AURUM NEWS Inicio">
+        <img
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 56' width='280' height='56'%3E%3Cdefs%3E%3ClinearGradient id='aurum' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FEF08A'/%3E%3Cstop offset='45%25' stop-color='%23F59E0B'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='4' width='48' height='48' rx='12' fill='%23111827' stroke='url(%23aurum)' stroke-width='2.2'/%3E%3Cpath d='M26 13 L38 41 H33.2 L30.4 34.4 H21.6 L18.8 41 H14 L26 13 Z M23.3 30.4 H28.7 L26 23.4 Z' fill='url(%23aurum)'/%3E%3Ctext x='62' y='27' font-family='Cinzel, Georgia, serif' font-size='19' font-weight='700' letter-spacing='2.2' fill='url(%23aurum)'%3EAURUM NEWS%3C/text%3E%3Ctext x='63' y='42' font-family='Montserrat, sans-serif' font-size='9.5' font-weight='600' letter-spacing='1.6' fill='%2394A3B8'%3EGLOBAL EDITORIAL DESK%3C/text%3E%3C/svg%3E"
+          alt="AURUM NEWS Logo"
+          class="brand-logo"
+        />
+      </a>
+
+      <button
+        type="button"
+        id="hamburgerBtn"
+        class="hamburger-btn"
+        aria-expanded="false"
+        aria-controls="controlsDrawer"
+        aria-label="Menú"
+      >
+        ☰
+      </button>
+
+      <div id="controlsDrawer" class="controls-drawer">
+        <div class="search-box">
+          <label for="searchInput" class="sr-only">Buscar noticias</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar noticias, temas o fuentes..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="clear-search-btn"
+            aria-label="Limpiar búsqueda"
+            title="Limpiar búsqueda"
+          >
+            ✕
+          </button>
+        </div>
+
+        <label for="countrySelect" class="sr-only">País</label>
+        <select id="countrySelect" class="select-control"></select>
+
+        <label for="languageSelect" class="sr-only">Idioma del artículo</label>
+        <select id="languageSelect" class="select-control"></select>
+
+        <button
+          type="button"
+          id="imageToggleBtn"
+          class="pill-toggle"
+          aria-pressed="false"
+        >
+          <span>🖼</span>
+          <span class="toggle-label">Con Foto</span>
+        </button>
+
+        <div class="lang-group" role="group" aria-label="Idioma de interfaz">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="icon-btn"
+          aria-label="Cambiar tema"
+          title="Cambiar tema"
+        >
+          ☀️
+        </button>
+      </div>
+    </div>
+
+    <nav class="categories-bar" aria-label="Categorías de noticias">
+      <div id="categoriesScroll" class="categories-scroll"></div>
+    </nav>
+  </header>
+
+  <section class="breaking-bar" aria-label="Última hora">
+    <div class="breaking-inner">
+      <div class="breaking-left">
+        <span id="breakingLabel" class="breaking-tag">ÚLTIMA HORA</span>
+        <span id="breakingHeadline" class="breaking-headline">
+          AURUM NEWS — Cobertura editorial verificada en tiempo real
+        </span>
+      </div>
+      <span id="cacheStatusBadge" class="cache-badge">Caché activa (TTL 15m)</span>
+    </div>
+  </section>
+
+  <div class="banner-container">
+    <div id="statusBanner" class="status-banner" role="status"></div>
+  </div>
+
+  <main class="main-container">
+    <div class="section-meta">
+      <h1 id="pageHeading" class="page-heading">Cobertura: Principales</h1>
+      <span id="resultsCount" class="results-count"></span>
+    </div>
+
+    <section id="newsGrid" class="news-grid" aria-live="polite"></section>
+
+    <nav id="paginationBar" class="pagination-bar" aria-label="Paginación"></nav>
+  </main>
+
+  <section class="author-section" aria-label="Autoría y stack tecnológico">
+    <div class="author-card">
+      <img
+        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' width='240' height='240'%3E%3Cdefs%3E%3ClinearGradient id='av' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FACC15'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' fill='%23111827'/%3E%3Ccircle cx='120' cy='92' r='42' fill='url(%23av)'/%3E%3Cpath d='M48 212 C48 164, 192 164, 192 212 Z' fill='url(%23av)'/%3E%3Ctext x='120' y='232' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%23F8FAFC'%3EJJ%3C/text%3E%3C/svg%3E"
+        alt="Jashiel Jiménez"
+        class="author-avatar"
+      />
+      <div>
+        <h2 id="authorHeading" class="page-heading">
+          Jashiel Jiménez — Arquitectura de Datos, Full Stack &amp; I+D+i
+        </h2>
+        <div class="role-badges">
+          <span class="role-pill role-data">Data Analyst</span>
+          <span class="role-pill role-fullstack">Full Stack Dev</span>
+          <span class="role-pill role-ai">AI &amp; API Expert</span>
+          <span class="role-pill role-rd">Líder I+D+i</span>
+        </div>
+        <p id="authorBio" class="author-bio">
+          Ingeniero en Sistemas y Computación con formación de postgrado y maestría en gestión
+          tecnológica, más de 15 años de experiencia en análisis de datos, desarrollo Full Stack y
+          arquitectura de soluciones con APIs e inteligencia artificial.
+        </p>
+
+        <div class="tech-grid">
+          <div class="tech-group">
+            <h3 class="tech-group-title">Frontend</h3>
+            <div class="tech-pills">
+              <span class="devicon-pill"><i class="devicon-html5-plain colored"></i>HTML5</span>
+              <span class="devicon-pill"><i class="devicon-css3-plain colored"></i>CSS3</span>
+              <span class="devicon-pill"><i class="devicon-javascript-plain colored"></i>JavaScript</span>
+              <span class="devicon-pill"><i class="devicon-react-original colored"></i>React</span>
+              <span class="devicon-pill"><i class="devicon-nextjs-plain"></i>Next.js</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <h3 class="tech-group-title">Backend</h3>
+            <div class="tech-pills">
+              <span class="devicon-pill"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
+              <span class="devicon-pill"><i class="devicon-dotnetcore-plain colored"></i>.NET / C#</span>
+              <span class="devicon-pill"><i class="devicon-python-plain colored"></i>Python</span>
+              <span class="devicon-pill"><i class="devicon-php-plain colored"></i>PHP</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <h3 class="tech-group-title">Datos &amp; BI</h3>
+            <div class="tech-pills">
+              <span class="devicon-pill"><i class="devicon-microsoftsqlserver-plain colored"></i>SQL Server</span>
+              <span class="devicon-pill"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+              <span class="devicon-pill"><i class="devicon-mysql-original colored"></i>MySQL</span>
+              <span class="devicon-pill">Power BI / DAX</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <h3 class="tech-group-title">IA &amp; Cloud</h3>
+            <div class="tech-pills">
+              <span class="devicon-pill">APIs REST &amp; LLMs/RAG</span>
+              <span class="devicon-pill"><i class="devicon-git-plain colored"></i>Git</span>
+              <span class="devicon-pill"><i class="devicon-github-original"></i>GitHub</span>
+              <span class="devicon-pill">Vercel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-action"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-action"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://x.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-action"
+          >
+            Twitter / X
+          </a>
+          <a href="mailto:contacto@aurumnews.local" class="btn-action">
+            Correo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div
+    id="modalBackdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" id="tabArticleBtn" class="btn-action btn-primary-gold" role="tab">
+            Noticia Completa
+          </button>
+          <button type="button" id="tabWebViewBtn" class="btn-action" role="tab">
+            Vista Web (WebView)
+          </button>
+        </div>
+
+        <div class="modal-actions-bar">
+          <a
+            id="modalOfficialLink"
+            href="https://newsdata.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-action"
+          >
+            Ir a la fuente oficial
+          </a>
+          <button type="button" id="modalCloseBtn" class="btn-action">
+            Cerrar
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="articleView">
+          <img
+            id="modalHeroImg"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23111827'/%3E%3Ctext x='400' y='232' text-anchor='middle' fill='%23FACC15' font-size='28' font-family='Georgia,serif'%3EAURUM NEWS%3C/text%3E%3C/svg%3E"
+            alt=""
+            class="modal-hero-img"
+          />
+
+          <div class="card-meta-row">
+            <span id="modalLangBadge" class="cache-badge"></span>
+          </div>
+
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <div id="modalMetaGrid" class="modal-meta-grid"></div>
+
+          <div id="keyTakeawaysBox" class="key-takeaways">
+            <h3 id="keyTakeawaysTitle">Puntos Clave / Key Takeaways</h3>
+            <ul id="keyTakeawaysList"></ul>
+          </div>
+
+          <div class="tts-console" aria-label="Controles de narración por voz">
+            <div class="tts-top-row">
+              <div class="tts-controls">
+                <button type="button" id="ttsListenBtn" class="btn-action btn-primary-gold">
+                  ▶ Escuchar artículo
+                </button>
+                <button type="button" id="ttsPauseBtn" class="btn-action">
+                  ❚❚ Pausar
+                </button>
+                <button type="button" id="ttsStopBtn" class="btn-action">
+                  ■ Detener
+                </button>
+              </div>
+              <div class="tts-status">
+                <span id="ttsDot" class="audio-wave-dot"></span>
+                <span id="ttsStatusText">Narración lista</span>
+              </div>
+            </div>
+
+            <div class="volume-console">
+              <button type="button" id="volDownBtn" class="btn-action" aria-label="Bajar volumen">
+                [-]
+              </button>
+              <button type="button" id="volUpBtn" class="btn-action" aria-label="Subir volumen">
+                [+]
+              </button>
+              <label for="volumeSlider" class="sr-only">Volumen</label>
+              <input
+                type="range"
+                id="volumeSlider"
+                class="volume-slider"
+                min="0"
+                max="100"
+                value="85"
+              />
+              <span id="volumeBadge" class="volume-badge">85%</span>
+            </div>
+          </div>
+
+          <div id="articleBody" class="article-prose"></div>
+
+          <div class="share-bar">
+            <button type="button" id="shareWhatsappBtn" class="btn-action">WhatsApp</button>
+            <button type="button" id="shareXBtn" class="btn-action">Compartir en X</button>
+            <button type="button" id="shareNativeBtn" class="btn-action">Compartir</button>
+            <button type="button" id="copyLinkBtn" class="btn-action">Copiar enlace</button>
+          </div>
+        </div>
+
+        <div id="webViewContainer" class="webview-container">
+          <div class="webview-toolbar">
+            <button type="button" id="reloadFrameBtn" class="btn-action">↻ Recargar vista</button>
+          </div>
+          <iframe
+            id="webViewFrame"
+            class="webview-frame"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            title="Vista web de la noticia"
+          ></iframe>
+          <div id="iframeFallback" class="iframe-fallback">
+            <h3 id="iframeBlockedTitle"></h3>
+            <p id="iframeBlockedDesc"></p>
+            <button type="button" id="backToFullArticleBtn" class="btn-action btn-primary-gold">
+              Volver a Noticia Completa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span id="footerText">AURUM NEWS — Creado por Jashiel Jiménez. Todos los derechos reservados.</span>
+      <button type="button" id="backToTopBtn" class="btn-action">↑ Subir al inicio</button>
+    </div>
+  </footer>
+
+  <script src="js/mockData.js"></script>
+  <script src="js/cacheManager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

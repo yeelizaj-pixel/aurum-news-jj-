@@ -1,0 +1,16 @@
+{
+  "name": "portal-proyecto",
+  "version": "1.0.0",
+  "description": "AURUM NEWS — Portal de Noticias Editorial por Jashiel Jiménez",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "Jashiel Jiménez",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
